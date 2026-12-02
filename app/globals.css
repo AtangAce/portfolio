@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* Colors live in CSS variables so one set of utilities (bg-bg, text-ink, border-line...)
+   works in both themes. Light values are on :root; dark values apply for an explicit
+   data-theme="dark" or, with no choice made, the OS dark setting. */
+:root {
+  --bg: #fbfaf7; --bg2: #f5f2ec; --surface: #ffffff; --tint: #eaf3f1; --line: #e5e0d8;
+  --ink: #15202b; --ink2: #2a313c; --mute: #5b6472; --warm: #8a8370;
+  --accent: #0f6b5c; --accent-ink: #ffffff; --accent-soft: #eaf3f1;
+  --glass: rgba(255, 255, 255, 0.72); --glass-line: rgba(21, 32, 43, 0.1);
+  --ph-bg: #fff1cc; --ph-ink: #6b4e00; --shadow: 0 18px 50px -24px rgba(21, 32, 43, 0.35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15202b; --bg2: #1a2735; --surface: #1d2b3a; --tint: #173a38; --line: #2c3b4b;
+    --ink: #fbfaf7; --ink2: #e5e0d8; --mute: #aeb6c2; --warm: #b7ae96;
+    --accent: #4fc3ab; --accent-ink: #0e1a22; --accent-soft: #173a38;
+    --glass: rgba(29, 43, 58, 0.72); --glass-line: rgba(251, 250, 247, 0.12);
+    --ph-bg: #3b3217; --ph-ink: #f2d88a; --shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15202b; --bg2: #1a2735; --surface: #1d2b3a; --tint: #173a38; --line: #2c3b4b;
+  --ink: #fbfaf7; --ink2: #e5e0d8; --mute: #aeb6c2; --warm: #b7ae96;
+  --accent: #4fc3ab; --accent-ink: #0e1a22; --accent-soft: #173a38;
+  --glass: rgba(29, 43, 58, 0.72); --glass-line: rgba(251, 250, 247, 0.12);
+  --ph-bg: #3b3217; --ph-ink: #f2d88a; --shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-mute: var(--mute);
+  --color-warm: var(--warm);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-glass: var(--glass);
+  --color-glass-line: var(--glass-line);
+  --color-ph-bg: var(--ph-bg);
+  --color-ph-ink: var(--ph-ink);
+  --shadow-soft: var(--shadow);
+  --font-display: var(--font-bricolage), "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-figtree), "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --breakpoint-lg: 61.25rem;
+}
+
+@layer base {
+  body { @apply bg-bg font-body text-[16px] leading-[1.6] text-ink antialiased sm:text-[17px]; }
+  h1, h2, h3 { @apply font-display leading-[1.08] tracking-[-0.02em] text-balance; }
+  :focus-visible { @apply rounded-md outline-2 outline-offset-[3px] outline-accent; }
+  button { @apply cursor-pointer; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1180px] pl-[max(20px,env(safe-area-inset-left,0px))] pr-[max(20px,env(safe-area-inset-right,0px))]; }
+  .btn { @apply inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-transparent px-[22px] py-[13px] text-[15px] font-semibold no-underline transition disabled:cursor-default disabled:opacity-40; }
+  .btn-sm { @apply px-4 py-2 text-sm; }
+  .btn-primary { @apply bg-accent text-accent-ink hover:-translate-y-px; }
+  .btn-ghost { @apply border-line bg-transparent text-ink hover:border-accent hover:text-accent; }
+  .icon-btn { @apply inline-grid size-10 place-items-center rounded-full border border-line bg-transparent hover:border-accent hover:text-accent; }
+  .chip { @apply rounded-full bg-accent-soft px-[13px] py-1.5 text-sm font-semibold text-accent; }
+  .chip-tight { @apply px-[11px] py-1 text-[13px]; }
+  .ph { @apply rounded-md bg-ph-bg px-1.5 py-px font-semibold text-ph-ink; }
+  .glass { @apply rounded-[20px] border border-glass-line bg-glass backdrop-blur-[14px]; }
+  .slot { @apply block w-full max-w-full rounded-[18px] bg-bg2 object-cover; }
+  .slot-empty { @apply flex min-w-0 flex-col items-center justify-center gap-1.5 border-[1.5px] border-dashed border-warm p-4 text-center text-mute; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
