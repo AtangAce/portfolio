@@ -15,7 +15,8 @@ function Hero({ go }: { go: Go }) {
             <i aria-hidden="true" className="size-2 rounded-full bg-accent shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_22%,transparent)]" />
             Open to remote Customer Success roles
           </p>
-          <h1 className="text-[clamp(2.7rem,6.6vw,5.6rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">
+          <h1 className="font-bold text-5xl md:text-7xl mb-4 uppercase">Atang Agwom</h1>
+          <h1 className="text-lg font-bold leading-[1.02] tracking-[-0.035em]">
             I keep recurring revenue renewing, and I can show the numbers.
           </h1>
           <p className="mt-[22px] max-w-[52ch] text-[clamp(1.05rem,1.6vw,1.25rem)] text-mute">
