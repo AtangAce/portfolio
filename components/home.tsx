@@ -16,10 +16,10 @@ function Hero({ go }: { go: Go }) {
             Open to remote Customer Success roles
           </p>
           <h1 className="font-bold text-5xl md:text-7xl mb-4 uppercase">Atang Agwom</h1>
-          <h1 className="text-lg font-bold leading-[1.02] tracking-[-0.035em]">
+          <h1 className="text-lg  font-bold leading-[1.02] tracking-[-0.035em]">
             I keep recurring revenue renewing, and I can show the numbers.
           </h1>
-          <p className="mt-[22px] max-w-[52ch] text-[clamp(1.05rem,1.6vw,1.25rem)] text-mute">
+          <p className="mt-[22px] max-w-[52ch] text-lg text-mute">
             {D.HERO.name} · {D.HERO.role} · SaaS and managed hosting. Based in Nigeria (WAT), with UK/EU and US East overlap.
           </p>
           <div className="mt-[30px] flex flex-wrap gap-3">
@@ -48,14 +48,14 @@ function Hero({ go }: { go: Go }) {
 function About() {
   return (
     <Section id="about" title="About">
-      <div className="grid items-start gap-[clamp(32px,5vw,72px)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,.8fr)]">
+      <div className="grid text-lg items-start gap-[clamp(32px,5vw,72px)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,.8fr)]">
         <div className="grid max-w-[64ch] gap-[18px]">
-          {D.ABOUT.map((p, i) => <p key={i} className={i === 0 ? "font-display text-[clamp(1.2rem,2vw,1.5rem)] leading-[1.5] tracking-[-0.01em]" : ""}>{p}</p>)}
+          {D.ABOUT.map((p, i) => <p key={i} className={i === 0 ? "font-display leading-[1.5] tracking-[-0.01em]" : ""}>{p}</p>)}
         </div>
         <dl className="grid border-t border-line">
           {D.ABOUT_FACTS.map(([a, b]) => (
             <div key={a} className="border-b border-line py-[18px]">
-              <dt className="font-display text-[1.35rem] font-bold text-accent">{a}</dt>
+              <dt className="font-display font-bold text-accent">{a}</dt>
               <dd className="text-[15px] text-mute">{b}</dd>
             </div>
           ))}
